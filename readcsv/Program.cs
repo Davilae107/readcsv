@@ -30,5 +30,9 @@ namespace readcsv
             return datos;
         }
 
+        static void LoadCategory()
+        { 
+        }
+
     }
 }
