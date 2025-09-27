@@ -2,7 +2,7 @@
 {
     public class Categoria
     {
-        public int CategoriaId { get; set; }
+        public short CategoriaId { get; set; }
         public string Nombre { get; set; }
     }
 }

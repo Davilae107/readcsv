@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using readcsv.Class;
 using readcsv.Entities;
 namespace readcsv.Context
 {
@@ -11,10 +10,22 @@ namespace readcsv.Context
         {
             _connString = connString;
         }
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) => optionsBuilder.UseSqlServer(_connString);
+        public ProductContext()
+        {
+            
+        }
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) 
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+                optionsBuilder.UseSqlServer(_connString);
+            }
+          
+            
+        } 
 
         #region "Entidades"
-        public DbSet<Product> Productos { get; set; }
+        public DbSet<Producto> Productos { get; set; }
         public DbSet<Categoria> Categorias { get; set; }
         #endregion
     }
